@@ -48,7 +48,6 @@ ENABLE_RUNTIME_THEME_SWITCHING = True
 ENABLE_NAVIGATION_BAR = False
 HTML_CSS_ASSETS = (
     CSS_DIR / "bootstrap.min.css",
-    CSS_DIR / "template" / "accordion.css",
     CSS_DIR / "template" / "alert.css",
     CSS_DIR / "template" / "tabs.css",
     CSS_DIR / "template" / "navmenu.css",
@@ -134,7 +133,12 @@ def resolve_theme(theme_name: str, parser: argparse.ArgumentParser | None = None
 
 def html_asset_tags(theme_name: str) -> tuple[str, str]:
     """Return approved local CSS and JavaScript tags for an HTML popup document."""
-    css_assets = (HTML_CSS_ASSETS[0], CSS_DIR / theme_name / "html.css", *HTML_CSS_ASSETS[1:])
+    css_assets = (
+        HTML_CSS_ASSETS[0],
+        CSS_DIR / theme_name / "html.css",
+        CSS_DIR / theme_name / "accordion.css",
+        *HTML_CSS_ASSETS[1:],
+    )
     for asset in (*css_assets, *HTML_JS_ASSETS):
         if not asset.is_file():
             raise RuntimeError(f"Required local HTML asset is missing: {asset}")

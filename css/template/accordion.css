@@ -1,5 +1,7 @@
 .popup-accordion {
-    width: min(100%, 460px);
+    width: min(85vw, 100%);
+    min-width: 85%;
+    margin-inline: auto;
     --bs-accordion-border-color: var(--component-border);
     --bs-accordion-bg: var(--component-surface);
     --bs-accordion-color: var(--text);
