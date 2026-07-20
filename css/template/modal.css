@@ -1,0 +1,2 @@
+.popup-modal .modal-content, .popup-offcanvas { border: 1px solid var(--component-border); border-radius: 14px; background: var(--surface); color: var(--text); box-shadow: 0 14px 38px var(--component-shadow); }
+.popup-modal .modal-header, .popup-modal .modal-footer { border-color: var(--component-border); }.popup-modal .modal-title, .popup-offcanvas .offcanvas-title { color: var(--heading); font-weight: 800; }.modal-backdrop.show { backdrop-filter: blur(5px); }

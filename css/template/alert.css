@@ -1,0 +1,2 @@
+.popup-alert { border: 1px solid var(--component-border); border-radius: 11px; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 3px 8px var(--component-shadow); color: var(--text); }
+.popup-alert.alert-primary { background: var(--component-active); }.popup-alert.alert-success { background: color-mix(in srgb, var(--component-active) 65%, #72d698); }.popup-alert.alert-warning { background: color-mix(in srgb, var(--component-active) 60%, #f4c76c); }

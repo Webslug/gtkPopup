@@ -29,8 +29,8 @@ CSS_DIR = PROJECT_DIR / "css"
 HTML_DIR = PROJECT_DIR / "html"
 JS_DIR = PROJECT_DIR / "js"
 
-DEFAULT_WIDTH = 640
-DEFAULT_HEIGHT = 480
+DEFAULT_WIDTH = 800
+DEFAULT_HEIGHT = 600
 DEFAULT_POSITION = "center"
 DEFAULT_THEME = "template"
 WINDOW_INSET = 4
@@ -45,9 +45,17 @@ NO_CLOSE = False
 AUTO_CLOSE_AFTER_SECONDS: int | None = None
 HTML_EVENT_HANDLER_NAME = "gtkPopup"
 ENABLE_RUNTIME_THEME_SWITCHING = True
+ENABLE_NAVIGATION_BAR = False
 HTML_CSS_ASSETS = (
     CSS_DIR / "bootstrap.min.css",
     CSS_DIR / "template" / "accordion.css",
+    CSS_DIR / "template" / "alert.css",
+    CSS_DIR / "template" / "tabs.css",
+    CSS_DIR / "template" / "navmenu.css",
+    CSS_DIR / "template" / "textarea.css",
+    CSS_DIR / "template" / "icons.css",
+    CSS_DIR / "template" / "modal.css",
+    CSS_DIR / "icons" / "bootstrap-icons.css",
 )
 HTML_JS_ASSETS = (
     JS_DIR / "bootstrap.bundle.min.js",
@@ -126,7 +134,7 @@ def resolve_theme(theme_name: str, parser: argparse.ArgumentParser | None = None
 
 def html_asset_tags(theme_name: str) -> tuple[str, str]:
     """Return approved local CSS and JavaScript tags for an HTML popup document."""
-    css_assets = (HTML_CSS_ASSETS[0], CSS_DIR / theme_name / "html.css", HTML_CSS_ASSETS[1])
+    css_assets = (HTML_CSS_ASSETS[0], CSS_DIR / theme_name / "html.css", *HTML_CSS_ASSETS[1:])
     for asset in (*css_assets, *HTML_JS_ASSETS):
         if not asset.is_file():
             raise RuntimeError(f"Required local HTML asset is missing: {asset}")
@@ -384,6 +392,7 @@ class LocalHtmlView:
         css_tags, js_tags = html_asset_tags(self.theme_name)
         html = html.replace("{{HTML_CSS_ASSETS}}", css_tags)
         html = html.replace("{{HTML_JS_ASSETS}}", js_tags)
+        html = html.replace("{{NAVIGATION_BAR_HIDDEN}}", "" if ENABLE_NAVIGATION_BAR else "hidden")
         self.widget.load_html(html, self.source_path.parent.as_uri() + "/")
         self.last_modified_ns = modified_ns
         return True

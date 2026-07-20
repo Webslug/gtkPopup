@@ -1,34 +1,34 @@
 .popup-accordion {
     width: min(100%, 460px);
-    --bs-accordion-border-color: #b7bdc4;
-    --bs-accordion-bg: #f7f8f9;
-    --bs-accordion-color: #525b65;
-    --bs-accordion-btn-color: #4c5560;
-    --bs-accordion-btn-bg: linear-gradient(to bottom, #ffffff, #e4e7ea);
-    --bs-accordion-active-color: #343b43;
-    --bs-accordion-active-bg: #d8dde2;
-    --bs-accordion-btn-focus-box-shadow: 0 0 0 0.18rem rgba(116, 123, 132, 0.28);
+    --bs-accordion-border-color: var(--component-border);
+    --bs-accordion-bg: var(--component-surface);
+    --bs-accordion-color: var(--text);
+    --bs-accordion-btn-color: var(--heading);
+    --bs-accordion-btn-bg: var(--component-gradient);
+    --bs-accordion-active-color: var(--heading);
+    --bs-accordion-active-bg: var(--component-active);
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 0.18rem var(--component-focus);
 }
 
 .popup-accordion .accordion-item {
     overflow: hidden;
     margin-bottom: 10px;
-    border: 1px solid #aeb5bc;
+    border: 1px solid var(--component-border);
     border-radius: 12px !important;
-    background: linear-gradient(to bottom, #ffffff, #edf0f2);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 3px 0 #9aa1a8, 0 7px 14px rgba(42, 48, 55, 0.14);
+    background: var(--component-gradient);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 3px 0 var(--component-base), 0 7px 14px var(--component-shadow);
 }
 
 .popup-accordion .accordion-button {
     padding: 13px 17px;
     font-weight: 700;
-    background: linear-gradient(to bottom, #ffffff, #e4e7ea);
+    background: var(--component-gradient);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
 .popup-accordion .accordion-button:not(.collapsed) {
-    background: linear-gradient(to bottom, #eef1f3, #d8dde2);
-    box-shadow: inset 0 1px 0 #ffffff, inset 0 -1px 0 rgba(116, 123, 132, 0.22);
+    background: var(--component-active);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.75), inset 0 -1px 0 var(--component-border);
 }
 
 .popup-accordion .accordion-button:focus { box-shadow: var(--bs-accordion-btn-focus-box-shadow); }
