@@ -27,6 +27,7 @@ from gi.repository import Gdk, GLib, Gtk, JavaScriptCore, WebKit2
 PROJECT_DIR = Path(__file__).resolve().parent
 CSS_DIR = PROJECT_DIR / "css"
 HTML_DIR = PROJECT_DIR / "html"
+JS_DIR = PROJECT_DIR / "js"
 
 DEFAULT_WIDTH = 640
 DEFAULT_HEIGHT = 480
@@ -44,6 +45,14 @@ NO_CLOSE = False
 AUTO_CLOSE_AFTER_SECONDS: int | None = None
 HTML_EVENT_HANDLER_NAME = "gtkPopup"
 ENABLE_RUNTIME_THEME_SWITCHING = True
+HTML_CSS_ASSETS = (
+    CSS_DIR / "bootstrap.min.css",
+    CSS_DIR / "template" / "accordion.css",
+)
+HTML_JS_ASSETS = (
+    JS_DIR / "bootstrap.bundle.min.js",
+    JS_DIR / "popup-events.js",
+)
 THEME_PALETTES = {
     "template": {"top": (0.98, 0.98, 0.985), "middle": (0.88, 0.90, 0.92), "bottom": (0.73, 0.76, 0.79), "bevel": (0.52, 0.56, 0.61)},
     "pink": {"top": (1.0, 0.96, 0.985), "middle": (1.0, 0.87, 0.94), "bottom": (1.0, 0.77, 0.88), "bevel": (0.88, 0.43, 0.66)},
@@ -113,6 +122,21 @@ def resolve_theme(theme_name: str, parser: argparse.ArgumentParser | None = None
     if parser is not None:
         parser.error(message)
     raise ValueError(message)
+
+
+def html_asset_tags(theme_name: str) -> tuple[str, str]:
+    """Return approved local CSS and JavaScript tags for an HTML popup document."""
+    css_assets = (HTML_CSS_ASSETS[0], CSS_DIR / theme_name / "html.css", HTML_CSS_ASSETS[1])
+    for asset in (*css_assets, *HTML_JS_ASSETS):
+        if not asset.is_file():
+            raise RuntimeError(f"Required local HTML asset is missing: {asset}")
+    css_tags = "\n  ".join(
+        f'<link rel="stylesheet" href="{asset.as_uri()}">' for asset in css_assets
+    )
+    js_tags = "\n  ".join(
+        f'<script src="{asset.as_uri()}" defer></script>' for asset in HTML_JS_ASSETS
+    )
+    return css_tags, js_tags
 
 
 def resolve_html_source(source_name: str, parser: argparse.ArgumentParser) -> Path:
@@ -357,8 +381,9 @@ class LocalHtmlView:
             print(f"index.py: cannot refresh {self.source_path}: {error}", file=sys.stderr)
             return True
 
-        theme_link = (CSS_DIR / self.theme_name / "html.css").as_uri()
-        html = html.replace("{{THEME_STYLESHEET}}", theme_link)
+        css_tags, js_tags = html_asset_tags(self.theme_name)
+        html = html.replace("{{HTML_CSS_ASSETS}}", css_tags)
+        html = html.replace("{{HTML_JS_ASSETS}}", js_tags)
         self.widget.load_html(html, self.source_path.parent.as_uri() + "/")
         self.last_modified_ns = modified_ns
         return True

@@ -54,10 +54,11 @@ backups/
 tmp/
 cache/
 logs/
+__pycache__/
 *.log
 *.tmp
 *.temp
-
+push.sh
 
 # ----------------------------
 # Database files and dumps

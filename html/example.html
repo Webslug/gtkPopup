@@ -4,8 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nursery popup example</title>
-  <link rel="stylesheet" href="{{THEME_STYLESHEET}}">
-  <script src="../js/popup-events.js" defer></script>
+  {{HTML_CSS_ASSETS}}
 </head>
 <body>
   <main>
@@ -13,7 +12,7 @@
     <p>Edit this file. With source refresh enabled, the popup will update within 30 seconds.</p>
     <div class="button-row">
       <button id="close-button" class="styled-button button-secondary" type="button">Close</button>
-      <button class="styled-button button-primary" type="button">Lovely!</button>
+      <button class="styled-button button-primary" type="button">Apply</button>
     </div>
     <div class="button-row" aria-label="Theme preview">
       <button class="styled-button button-secondary" type="button" data-popup-theme="template">Template</button>
@@ -21,6 +20,29 @@
       <button class="styled-button button-secondary" type="button" data-popup-theme="aero">Aero</button>
       <button class="styled-button button-secondary" type="button" data-popup-theme="terminal">Terminal</button>
     </div>
+    <section class="accordion popup-accordion mt-4 text-start" id="popup-accordion">
+      <article class="accordion-item">
+        <h2 class="accordion-header" id="accordion-heading-one">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accordion-panel-one" aria-expanded="true" aria-controls="accordion-panel-one">
+            About this popup
+          </button>
+        </h2>
+        <div id="accordion-panel-one" class="accordion-collapse collapse show" aria-labelledby="accordion-heading-one" data-bs-parent="#popup-accordion">
+          <div class="accordion-body">This local HTML surface uses Bootstrap structure with project-owned theme styling.</div>
+        </div>
+      </article>
+      <article class="accordion-item">
+        <h2 class="accordion-header" id="accordion-heading-two">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accordion-panel-two" aria-expanded="false" aria-controls="accordion-panel-two">
+            Theme preview
+          </button>
+        </h2>
+        <div id="accordion-panel-two" class="accordion-collapse collapse" aria-labelledby="accordion-heading-two" data-bs-parent="#popup-accordion">
+          <div class="accordion-body">Enable runtime theme switching, then use the preview buttons above to change the GTK frame and HTML surface together.</div>
+        </div>
+      </article>
+    </section>
   </main>
+  {{HTML_JS_ASSETS}}
 </body>
 </html>
