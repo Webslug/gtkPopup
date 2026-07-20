@@ -1,0 +1,10 @@
+:root { --surface: #ffffff; --canvas: #e5e7ea; --heading: #4c5560; --text: #606a75; --edge: #b7bdc4; --primary-top: #f8f8f8; --primary-bottom: #aeb4bb; --primary-base: #747b84; --secondary-bottom: #e2e5e8; --secondary-base: #939aa2; --font: "Quicksand", "Nunito", Ubuntu, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; color: var(--text); font-family: var(--font); text-align: center; }
+main { width: 100%; min-height: 100%; display: grid; align-content: center; justify-items: center; padding: 24px; background: var(--surface); border-radius: 10px; }
+h1 { margin: 0 0 10px; color: var(--heading); font-size: 28px; } p { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.45; }
+.button-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; margin-top: 26px; }
+.styled-button { min-height: 42px; padding: 10px 24px; border-radius: 999px; cursor: pointer; font: 700 15px var(--font); transition: background 150ms ease, box-shadow 150ms ease; }
+.button-primary { background: linear-gradient(to bottom, var(--primary-top), var(--primary-bottom)); border: 2px solid var(--primary-bottom); color: #fff; box-shadow: 0 5px 0 var(--primary-base), 0 10px 20px rgba(42,48,55,.22); }
+.button-primary:hover { background: linear-gradient(to bottom, #fff, #c7cdd3); }.button-primary:active { box-shadow: 0 2px 0 var(--primary-base); }
+.button-secondary { background: linear-gradient(to bottom, #fff, var(--secondary-bottom)); border: 2px solid var(--edge); color: var(--heading); box-shadow: 0 5px 0 var(--secondary-base), 0 9px 16px rgba(42,48,55,.14); }.button-secondary:active { box-shadow: 0 2px 0 var(--secondary-base); }

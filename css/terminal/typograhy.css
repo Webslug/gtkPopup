@@ -1,0 +1,3 @@
+@define-color popup_text_heading #62ff93;
+@define-color popup_text_body #b0ffc8;
+label { color:@popup_text_body; font-family:"DejaVu Sans Mono","Ubuntu Mono",monospace; } #popup_title { color:@popup_text_heading; } #popup_message { color:@popup_text_body; }

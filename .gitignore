@@ -1,0 +1,114 @@
+# ----------------------------
+# Large media files
+# ----------------------------
+*.mp4
+*.m4v
+*.mov
+*.mkv
+*.webm
+*.avi
+*.wmv
+*.flv
+
+*.wav
+*.mp3
+*.ogg
+*.flac
+*.aac
+*.m4a
+
+# ----------------------------
+# Agents.MD
+# ----------------------------
+Agents.md
+AGENTS.md
+CLAUDE.md
+CODEX.md
+
+# ----------------------------
+# Influences
+# ----------------------------
+influences/
+
+# ----------------------------
+# Backups
+# ----------------------------
+bk/
+backup/
+backups/
+*.bak
+*.old
+*.orig
+*.save
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+
+# ----------------------------
+# Runtime temp/cache/log files
+# ----------------------------
+tmp/
+cache/
+logs/
+*.log
+*.tmp
+*.temp
+
+
+# ----------------------------
+# Database files and dumps
+# Keep schema/docs manually if needed, but do not upload live DBs.
+# ----------------------------
+*.sqlite
+*.sqlite3
+*.db
+*.db3
+*.sql
+*.dump
+
+db/*.sqlite
+db/*.sqlite3
+db/*.db
+db/*.db3
+db/*.sql
+db/*.dump
+
+
+# ----------------------------
+# Secrets / local config
+# ----------------------------
+.env
+.env.*
+!.env.example
+
+config.local.php
+local.config.php
+settings.local.php
+secrets.php
+
+
+# ----------------------------
+# Dependency folders
+# ----------------------------
+vendor/
+node_modules/
+
+
+# ----------------------------
+# OS/editor noise
+# ----------------------------
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+
+
+# ----------------------------
+# Optional placeholder allowance
+# ----------------------------
+!.gitkeep

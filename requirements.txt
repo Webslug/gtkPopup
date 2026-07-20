@@ -1,0 +1,10 @@
+# Python dependencies for index.py (GTK3 popup sandbox).
+#
+# On Ubuntu/Lubuntu, install the matching system packages first.  GTK and
+# WebKit2 are GObject-introspection libraries, so pip alone cannot provide the
+# required native libraries:
+#   python3-gi python3-cairo gir1.2-gtk-3.0 gir1.2-webkit2-4.0
+#
+# Versions below are verified on the current Ubuntu 22.04 environment.
+PyGObject==3.42.1
+pycairo==1.20.1

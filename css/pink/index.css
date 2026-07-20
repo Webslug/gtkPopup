@@ -1,0 +1,34 @@
+/* Theme entrypoint. Keep new component styles as separate imports here. */
+@import url("typograhy.css");
+@import url("buttons.css");
+
+* {
+    -gtk-outline-radius: 0;
+}
+
+window#popup_window,
+window#popup_window > *,
+#popup_canvas,
+#popup_canvas > *,
+#popup_content,
+#popup_content > * {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+#popup_title {
+    font-size: 25px;
+    font-weight: 800;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+#popup_message {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#popup_separator {
+    background: rgba(215, 107, 162, 0.40);
+    min-height: 1px;
+}

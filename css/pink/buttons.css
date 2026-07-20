@@ -1,0 +1,57 @@
+/*
+ * Button roles adapted from influences/app.py:
+ * pill shape, light-to-pink gradients, raised base shadows, and press states.
+ * GTK3 deliberately avoids transform/filter hover effects because they can
+ * leave repaint artefacts on transparent windows.
+ */
+
+button.popup-button {
+    min-height: 42px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-family: "Quicksand", "Nunito", "Ubuntu", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(140, 10, 70, 0.30);
+    transition: background 150ms ease, box-shadow 150ms ease;
+}
+
+button.popup-button.button-primary {
+    background: linear-gradient(to bottom, #ff8fbf, #e85a9b);
+    border: 2px solid #e85a9b;
+    color: #ffffff;
+    box-shadow: 0 5px 0 #c2186a, 0 10px 20px rgba(194, 24, 106, 0.25);
+}
+
+button.popup-button.button-primary:hover {
+    background: linear-gradient(to bottom, #ffaad0, #f36cab);
+    box-shadow: 0 5px 0 #c2186a, 0 8px 16px rgba(194, 24, 106, 0.28);
+}
+
+button.popup-button.button-primary:active {
+    background: linear-gradient(to bottom, #e85a9b, #c2186a);
+    box-shadow: 0 2px 0 #c2186a;
+}
+
+button.popup-button.button-secondary {
+    background: linear-gradient(to bottom, #ffffff, #ffcce0);
+    border: 2px solid #ff9ec4;
+    color: #c2186a;
+    box-shadow: 0 5px 0 #d48aaa, 0 9px 16px rgba(194, 24, 106, 0.15);
+    text-shadow: none;
+}
+
+button.popup-button.button-secondary:hover {
+    background: linear-gradient(to bottom, #ffffff, #ffd9e8);
+    box-shadow: 0 5px 0 #d48aaa, 0 8px 14px rgba(194, 24, 106, 0.18);
+}
+
+button.popup-button.button-secondary:active {
+    background: linear-gradient(to bottom, #ffcce0, #ff9ec4);
+    box-shadow: 0 2px 0 #d48aaa;
+}
+
+button.popup-button:disabled {
+    opacity: 0.65;
+    box-shadow: none;
+}

@@ -1,0 +1,56 @@
+/*
+ * Neutral button roles: pill shape, grey-white gradients, and raised shadows.
+ * GTK3 deliberately avoids transform/filter hover effects because they can
+ * leave repaint artefacts on transparent windows.
+ */
+
+button.popup-button {
+    min-height: 42px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-family: "Quicksand", "Nunito", "Ubuntu", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    transition: background 150ms ease, box-shadow 150ms ease;
+}
+
+button.popup-button.button-primary {
+    background: linear-gradient(to bottom, #f8f8f8, #aeb4bb);
+    border: 2px solid #9aa1a9;
+    color: #ffffff;
+    box-shadow: 0 5px 0 #747b84, 0 10px 20px rgba(42, 48, 55, 0.22);
+}
+
+button.popup-button.button-primary:hover {
+    background: linear-gradient(to bottom, #ffffff, #c7cdd3);
+    box-shadow: 0 5px 0 #747b84, 0 8px 16px rgba(42, 48, 55, 0.24);
+}
+
+button.popup-button.button-primary:active {
+    background: linear-gradient(to bottom, #aeb4bb, #747b84);
+    box-shadow: 0 2px 0 #747b84;
+}
+
+button.popup-button.button-secondary {
+    background: linear-gradient(to bottom, #ffffff, #e2e5e8);
+    border: 2px solid #b7bdc4;
+    color: #4c5560;
+    box-shadow: 0 5px 0 #939aa2, 0 9px 16px rgba(42, 48, 55, 0.14);
+    text-shadow: none;
+}
+
+button.popup-button.button-secondary:hover {
+    background: linear-gradient(to bottom, #ffffff, #eef0f2);
+    box-shadow: 0 5px 0 #939aa2, 0 8px 14px rgba(42, 48, 55, 0.17);
+}
+
+button.popup-button.button-secondary:active {
+    background: linear-gradient(to bottom, #e2e5e8, #b7bdc4);
+    box-shadow: 0 2px 0 #939aa2;
+}
+
+button.popup-button:disabled {
+    opacity: 0.65;
+    box-shadow: none;
+}

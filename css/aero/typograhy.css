@@ -1,0 +1,4 @@
+@define-color popup_text_heading #146a9c;
+@define-color popup_text_body #215f87;
+label { color: @popup_text_body; font-family: "Segoe UI", "Ubuntu", sans-serif; }
+#popup_title { color: @popup_text_heading; } #popup_message { color: @popup_text_body; font-weight: 600; }

@@ -1,0 +1,25 @@
+/*
+ * GTK3 typography tokens and label defaults.
+ * The filename follows the project's requested `typograhy.css` convention.
+ * GTK uses @define-color rather than browser :root custom properties.
+ */
+
+@define-color nursery_text_heading #d45590;
+@define-color nursery_text_body #b94d82;
+@define-color nursery_text_soft #cc5588;
+
+label {
+    color: @nursery_text_body;
+    font-family: "Quicksand", "Nunito", "Ubuntu", sans-serif;
+}
+
+#popup_title {
+    color: @nursery_text_heading;
+}
+
+#popup_message {
+    color: @nursery_text_body;
+    font-weight: 600;
+}
+
+/* GTK label alignment is set by index.py, keeping layout explicit and reliable. */
